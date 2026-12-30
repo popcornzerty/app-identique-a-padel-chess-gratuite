@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Contre-pied padel</title>
+<meta name="claude:search" content="Entraîneur de tactique de padel gratuit, en français. Le joueur lit une situation sur un terrain en perspective, choisit un coup, vise une zone et voit la trajectoire avec une explication. Terrain bleu, balle jaune, 16 situations, chrono, suivi des progrès et lexique des coups. Quiz, puzzles tactiques de padel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--blue:#1b55c9;--deep:#123c94;--ink:#101c38;--ball:#f4ec3c;--opp:#ff6846;--soft:#e8eefc}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{color-scheme:light;margin:0;background:var(--blue);color:#fff;font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;font-weight:700}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px max(16px,4vw);background:var(--deep)}
+header h1{font-size:30px}
+nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--ball)}
+main{max-width:1240px;margin:auto;padding:14px max(16px,3vw) 48px}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button{padding:0 14px;border-radius:22px;background:var(--deep);font-weight:500}
+.bar button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.bar label{display:flex;gap:8px;align-items:center;min-height:44px;margin-left:auto}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--deep)}
+.game{display:grid;gap:16px}
+svg{display:block;width:100%;height:auto;max-height:62vh;margin:auto;touch-action:manipulation}
+.z{fill:transparent;outline:0}
+.aim .z{fill:#ffffff24;stroke:#fff;stroke-width:1.5;cursor:pointer}
+.aim .z:hover,.aim .z:focus-visible{fill:#f4ec3c99}
+.panel{background:#fff;color:var(--ink);border-radius:14px;padding:20px;align-self:center}
+.panel h2{font-size:34px}
+.panel p{margin:8px 0 14px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#46547a}
+.panel h3{font-size:21px;margin:14px 0 8px}
+.shots{display:grid;gap:8px}
+.shots button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--soft);border-radius:9px;padding:9px 14px;font-weight:600}
+.shots button:hover{background:#d3dffb}
+.shots button[aria-pressed=true]{background:var(--blue);color:#fff}
+.shots small{font-size:14px;font-weight:500}
+.panel :focus-visible{outline-color:var(--opp)}
+.go{background:var(--ink);color:#fff;border-radius:9px;padding:0 20px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.alt{background:var(--soft);border-radius:9px;padding:0 16px;font-weight:600}
+.pts{font:700 54px/1 "Barlow Condensed",sans-serif}
+.verdict{display:flex;align-items:center;gap:14px;margin-top:14px}
+.verdict b{font:700 28px/1.05 "Barlow Condensed",sans-serif}
+.time{height:7px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:10px}
+.time i{display:block;height:100%;background:var(--opp)}
+.view>h2{font-size:42px;margin:18px 0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:26px}
+.big b{display:block;font:700 clamp(38px,8vw,72px)/1 "Barlow Condensed",sans-serif;color:var(--ball)}
+.list{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.list button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:11px 0;border-top:1px solid #ffffff55;width:100%}
+.list strong{font-size:18px}.list small{font-size:14px;grid-column:1}
+.list em{font:700 26px/1 "Barlow Condensed",sans-serif;grid-area:1/2/3/3;align-self:center}
+.lex{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.lex h3{font-size:28px;color:var(--ball)}.lex p{margin:4px 0}
+.lex svg{height:80px;margin:0 0 6px}
+@media(max-width:679px){header{flex-wrap:nowrap;gap:8px;padding-block:4px}header h1{font-size:24px;white-space:nowrap}nav a{padding:10px 7px;white-space:nowrap}#v-jouer>.bar{flex-wrap:nowrap}#themes{flex-wrap:nowrap;overflow-x:auto;flex:1}#themes button{flex:none}#v-jouer label{flex:none;font-size:14px}svg#court{max-height:47vh}main{padding-top:8px}.game{gap:8px}.panel{padding:16px}}
+@media(min-width:680px){.game{grid-template-columns:minmax(0,1.15fr) minmax(290px,1fr)}svg#court{max-height:calc(100vh - 150px)}}
+</style></head><body>
+<header><h1>Contre-pied</h1><nav aria-label="Sections"><a href="#jouer">Jouer</a><a href="#progres">Progrès</a><a href="#coups">Les coups</a></nav></header>
+<main>
+<section id="v-jouer">
+<div class="bar"><span id="themes" class="bar" style="margin:0"></span><label for="chrono"><input type="checkbox" id="chrono"> Chrono 15 s</label></div>
+<div class="game"><svg id="court" role="group" aria-label="Terrain de padel vu depuis ton camp"></svg><div class="panel" id="panel" aria-live="polite"></div></div>
+</section>
+<section id="v-progres" class="view" hidden><h2>Tes progrès</h2><div class="big" id="big"></div><div class="list" id="list"></div><p>Tes scores restent dans ce navigateur, sur cet appareil.</p><div class="bar"><button id="reset">Effacer mes scores</button></div></section>
+<section id="v-coups" class="view" hidden><h2>Les coups à connaître</h2><div class="lex" id="lex"></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+// Coups : nom, hauteur max de la trajectoire (m), définition, quand le jouer
+const S={
+lob:['Lob',6,'Balle haute qui passe au-dessus des joueurs au filet et retombe près de la vitre du fond.','En défense, pour gagner du temps et reprendre le filet.'],
+chiquita:['Chiquita',1.7,'Balle douce et basse qui plonge dans les pieds des joueurs au filet.','Quand ils sont un peu reculés, pour les obliger à relever la balle.'],
+drive:['Frappe à plat',1.6,'Frappe tendue après rebond, avec peu de marge au-dessus du filet.','Quand il y a un vrai espace ou un adversaire resté au fond.'],
+volee:['Volée profonde',1.8,'Balle prise avant le rebond, contrôlée et longue.','Au filet, pour garder les adversaires contre leur vitre.'],
+amorti:['Amorti',1.9,'Balle très courte qui meurt juste derrière le filet.','Seulement près du filet, contre des adversaires collés au fond.'],
+bandeja:['Bandeja',3,'Coup au-dessus de la tête, coupé et contrôlé.','Sur un lob correct, pour ne pas céder le filet.'],
+vibora:['Vibora',2.8,'Coup au-dessus de la tête, plus rapide, avec un effet latéral marqué.','Quand tu es bien placé et que la balle est confortable.'],
+smash:['Smash',2.9,'Frappe puissante de haut en bas, pour finir le point.','Balle haute, proche du filet, avec le corps équilibré.'],
+bajada:['Bajada',2.6,'Attaque de haut en bas d’une balle qui ressort haute de la vitre du fond.','Quand le lob adverse est trop long et rebondit fort sur la vitre.']};
+// Zones : fond (gauche centre droite), milieu, court. Note de 0 à 3.
+// m=moi p=partenaire o=adversaires b=balle [x,y,hauteur]
+const D=[
+{id:'vitre',t:'Défense',n:'Dos à la vitre',q:'La balle ressort basse de ta vitre. Les deux adversaires tiennent bien le filet.',m:[8.1,2],p:[2.5,2.3],o:[[2.8,12.8],[7.2,12.8]],b:[7.3,2.2,.7],s:[
+['lob',3,'323000000','Tu les fais reculer et tu gagnes le temps de monter. Vise un coin : la diagonale offre le plus de longueur.'],
+['chiquita',2,'000010232','Jouable si elle reste très basse. Au centre, elle sème le doute, mais tu dois monter aussitôt derrière.'],
+['drive',0,'000000000','Sur une balle basse, tu frappes vers le haut : ils n’ont plus qu’à conclure à la volée.']]},
+{id:'colles',t:'Défense',n:'Collés au filet',q:'Tes adversaires sont presque sur le filet et attendent une balle courte.',m:[2.1,3],p:[7.4,2.8],o:[[2.8,11.4],[7.2,11.4]],b:[2.9,3.3,.9],s:[
+['lob',3,'323000000','Tout l’espace est derrière eux. Même un lob moyen les oblige à courir vers leur vitre.'],
+['chiquita',1,'000000121','Si près du filet, ils la prennent avant qu’elle ne descende.'],
+['drive',1,'000010000','Entre les deux, cela peut surprendre, mais leur bloc renvoie la balle très court.']]},
+{id:'recules',t:'Transition',n:'Ils guettent le lob',q:'Après plusieurs lobs, tes adversaires se sont reculés de deux pas.',m:[7.9,3],p:[2.5,3],o:[[2.7,14.6],[7.3,14.6]],b:[7.1,3.3,.9],s:[
+['chiquita',3,'000121232','L’espace est devant eux. La balle plonge dans leurs pieds, ils doivent la relever et tu montes.'],
+['lob',1,'212000000','C’est ce qu’ils attendent : ils sont déjà placés pour jouer au-dessus de la tête.'],
+['drive',1,'000121000','À cette distance, ils ont le temps de voir arriver la balle et de la bloquer.']]},
+{id:'coin',t:'Défense',n:'Coincé dans l’angle',q:'La balle a touché deux vitres et retombe. Tu es en déséquilibre.',m:[1.6,1],p:[6.8,2.8],o:[[2.7,12.5],[7.1,12.8]],b:[.8,1.5,.5],s:[
+['lob',3,'223000000','Joue haut pour te replacer. La diagonale est la plus longue : c’est ta meilleure marge d’erreur.'],
+['chiquita',1,'000000121','Trop fine à doser en déséquilibre. Et si elle flotte, le terrain est ouvert.'],
+['drive',0,'000000000','Sans appuis, c’est la faute ou un cadeau au filet.']]},
+{id:'seul',t:'Défense',n:'Partenaire hors position',q:'Ton partenaire se relève près de la grille. Tu couvres seul presque tout le terrain.',m:[5.8,3.2],p:[.7,1.3],o:[[3,12.4],[7.3,12.4]],b:[5,3.6,.8],s:[
+['lob',3,'232000000','Il te faut du temps, pas un point gagnant. Au centre, le lob est sûr et réduit leurs angles.'],
+['chiquita',1,'000000121','Même réussie, elle revient vite, et la moitié gauche reste vide.'],
+['drive',0,'000010000','Plus tu accélères, plus vite la balle revient dans l’espace libre.']]},
+{id:'retour',t:'Transition',n:'Retour sur le serveur',q:'Le serveur, à gauche, court vers le filet. Son partenaire y est déjà.',m:[8.3,3],p:[2.6,3.2],o:[[2.7,15],[7.3,12.4]],b:[7.5,3.4,.9],s:[
+['chiquita',3,'000200310','En diagonale, dans les pieds du serveur qui avance : il joue sa première volée sous le filet.'],
+['lob',2,'123000000','Bon choix aussi, par-dessus le joueur déjà au filet. Il doit reculer et le serveur change de côté.'],
+['drive',1,'000210000','Il faut éviter le joueur au filet. La marge est faible pour un gain incertain.']]},
+{id:'decale',t:'Transition',n:'Un devant, un derrière',q:'L’adversaire de droite est resté au fond. Celui de gauche est au filet.',m:[1.9,3.2],p:[7.4,3.2],o:[[2.6,12.4],[7.5,18]],b:[2.7,3.6,1.1],s:[
+['drive',3,'013023000','Joue sur celui qui est au fond, loin du volleyeur. Il ne peut pas t’agresser et ton équipe peut avancer.'],
+['lob',2,'311000000','Au-dessus du joueur au filet, il les oblige à défendre à deux au fond.'],
+['chiquita',1,'000000101','Trop courte à droite, elle laisse le joueur du fond avancer.']]},
+{id:'bajada',t:'Transition',n:'Le lob ressort haut',q:'Leur lob trop long rebondit haut sur ta vitre. La balle revient au-dessus de ton épaule.',m:[3.7,2.9],p:[7.6,3],o:[[2.7,12.8],[7.3,12.8]],b:[4.5,3.4,2.2],s:[
+['bajada',3,'010232010','Tu frappes de haut en bas. Au centre, la balle passe entre eux et crée une hésitation.'],
+['lob',2,'323000000','Une option sûre, mais tu rends une balle que tu pouvais attaquer.'],
+['chiquita',1,'000000121','Possible, mais tu laisses retomber une balle haute et tu perds l’initiative.']]},
+{id:'molle',t:'Transition',n:'Balle molle à mi-court',q:'La balle rebondit haut devant toi. Les deux adversaires sont décalés à droite.',m:[6.1,5.8],p:[2.6,6.5],o:[[5.7,18],[8.6,17.6]],b:[5.3,6.3,1.2],s:[
+['drive',3,'310200000','Le côté gauche est vide. Joue long dans l’espace et suis ta balle au filet.'],
+['amorti',2,'000000310','Bon à gauche, loin d’eux. Il demande plus de toucher et un amorti trop long se fait punir.'],
+['lob',1,'211000000','Ils sont déjà au fond : le lob leur laisse le temps de se replacer.']]},
+{id:'bandeja',t:'Attaque',n:'Lob au-dessus de toi',q:'Tu recules pour jouer un bon lob. La balle est derrière la ligne de service.',m:[7.7,3.2],p:[2.7,7],o:[[2.6,16.8],[7.4,16.8]],b:[8.3,3,2.7],s:[
+['bandeja',3,'323101000','Coupée et profonde dans un coin, elle reste basse après la vitre. Tu as le temps de revenir au filet.'],
+['smash',0,'000000000','Tu es trop loin et tu recules. La balle remontera de la vitre et ils contre-attaqueront.'],
+['vibora',1,'212000000','Elle exige de bons appuis. En reculant, le risque de faute est élevé.']]},
+{id:'smash',t:'Attaque',n:'Balle haute près du filet',q:'Leur lob est beaucoup trop court. Tu es équilibré, à deux mètres du filet.',m:[2.6,7.7],p:[7.3,7.6],o:[[2.6,18.3],[7.4,18.3]],b:[3.3,8.2,2.8],s:[
+['smash',3,'121232000','C’est la balle pour finir. Un rebond à mi-court monte haut, puis la vitre renvoie la balle vers le filet.'],
+['bandeja',1,'212000000','Tu gardes le filet, mais tu laisses vivre un point presque gagné.'],
+['amorti',2,'000000212','Ils sont loin et cela peut marcher, mais un smash équilibré est plus sûr.']]},
+{id:'vibora',t:'Attaque',n:'Bien placé, balle confortable',q:'Le lob est moyen. Tu es de profil, stable, trop loin du filet pour finir d’un coup.',m:[2.6,5.4],p:[7.4,7.2],o:[[2.6,17.6],[7.4,17.6]],b:[3.2,5.7,2.6],s:[
+['vibora',3,'223001000','L’effet rend la sortie de vitre difficile. En diagonale vers le coin, tu as plus de longueur.'],
+['bandeja',2,'323000000','Solide et sûre. Ici, tu avais les appuis pour mettre plus de pression.'],
+['smash',1,'010111000','De cette distance, la balle ne sortira pas et reviendra jouable pour eux.']]},
+{id:'basse',t:'Filet',n:'Volée sous le filet',q:'La balle arrive dans tes pieds. Les adversaires sont au fond.',m:[7.8,7.5],p:[2.7,7.6],o:[[2.7,17.8],[7.3,17.8]],b:[7,8,.45],s:[
+['volee',3,'232010000','Balle basse : contrôle, pas de vitesse. Longue au centre, elle passe où le filet est bas et leur ferme les angles.'],
+['amorti',1,'000000212','Il faut relever la balle : elle risque de flotter et de les laisser avancer.'],
+['drive',0,'000000000','Accélérer sous le niveau du filet envoie la balle dehors ou dans le filet.']]},
+{id:'ouvert',t:'Filet',n:'Le centre s’ouvre',q:'L’adversaire de gauche est sorti vers la grille. L’autre n’a pas encore recentré.',m:[2.2,7.6],p:[7.3,7.6],o:[[.9,17.7],[8.3,17.7]],b:[3,8,1.4],s:[
+['volee',3,'131020000','L’espace est au milieu, et chacun peut croire que la balle est pour l’autre.'],
+['amorti',2,'000000132','Au centre ou à droite, il les fait courir. La volée longue reste plus facile à réussir.'],
+['lob',0,'000000000','Tu es en position de force : un lob rend l’avantage à des joueurs déjà au fond.']]},
+{id:'fond',t:'Filet',n:'Cloués contre la vitre',q:'Les deux adversaires défendent très loin. Tu touches presque le filet.',m:[7.8,8.7],p:[2.7,7.8],o:[[2.6,19.2],[7.2,19.2]],b:[7,9,1.4],s:[
+['amorti',3,'000000213','Dix mètres à courir pour eux, moins d’un mètre à couvrir pour toi. Vise près de la grille droite.'],
+['volee',2,'222010000','Correct pour garder la pression, mais ils sont déjà en place pour la défendre.'],
+['lob',0,'000000000','La balle leur arrive dessus, sans aucune pression.']]},
+{id:'duel',t:'Filet',n:'Quatre joueurs au filet',q:'L’échange de volées est rapide. La balle arrive à hauteur de hanche.',m:[6.4,7.7],p:[2.6,7.7],o:[[2.9,12.4],[7.2,12.4]],b:[5.6,8.1,1.1],s:[
+['volee',3,'000121232','Ici, joue-la courte et basse, entre les deux. Ils doivent relever, et la prochaine balle est pour toi.'],
+['lob',2,'323000000','Une belle surprise s’ils avancent. Trop court, il te coûte le point.'],
+['amorti',1,'000000111','Ils sont juste derrière le filet : ils y arrivent facilement.']]}];
+const ZN=['fond gauche','fond centre','fond droite','milieu gauche','milieu centre','milieu droite','court gauche','court centre','court droite'];
+const XS=[0,3.33,6.67,10],YS=[[17,20],[13.3,17],[10,13.3]];
+// Projection en perspective
+const C=[5,-5,21],A=Math.atan2(21,14.3),ca=Math.cos(A),sa=Math.sin(A);
+const P=(x,y,z=0)=>{const dy=y-C[1],dz=z-C[2],d=dy*ca-dz*sa,u=dy*sa+dz*ca;return[(x-5)/d*900,-u/d*900,900/d]};
+const pt=a=>a.map(q=>P(...q).slice(0,2).map(v=>v.toFixed(1)).join()).join(' ');
+const poly=(a,at)=>`<polygon points="${pt(a)}" ${at}/>`,line=(a,at)=>`<polyline points="${pt(a)}" fill="none" ${at}/>`;
+const man=([x,y],col,lab,far)=>{const[a,b,k]=P(x,y),s=k*1.05,d=far?-1:1;return`<g transform="translate(${a} ${b}) scale(${s})">
+<ellipse cx=".25" cy=".03" rx=".72" ry=".26" fill="#0a2560" opacity=".45"/>
+<path d="M-.17-.65L-.25-.05M.17-.65L.27-.05" stroke="#f3c7a4" stroke-width=".17" stroke-linecap="round"/>
+<path d="M-.33-.02h.2M.18-.02h.2" stroke="#fff" stroke-width=".15" stroke-linecap="round"/>
+<path d="M-.3-.85h.6l.03.36h-.28l-.05-.12-.05.12h-.28z" fill="#14264f"/>
+<path d="M-.36-1.4Q0-1.6.36-1.4L.3-.78H-.3Z" fill="${col}"/><path d="M.1-1.51Q.3-1.5.36-1.4L.3-.78H.08Z" fill="#000" opacity=".14"/>
+<path d="M${-.33*d}-1.34L${-.52*d}-.98M${.33*d}-1.34L${.58*d}-1.1" stroke="#f3c7a4" stroke-width=".14" stroke-linecap="round"/>
+<path d="M${.58*d}-1.1L${.68*d}-1.3" stroke="#222" stroke-width=".09"/><ellipse cx="${.78*d}" cy="-1.53" rx=".2" ry=".26" fill="#17233f" stroke="#fff" stroke-width=".05"/>
+<circle cy="-1.72" r=".22" fill="${far?'#f3c7a4':'#4b2e20'}"/><path d="M-.22-1.75Q-.2-2.02 0-2.02T.22-1.75Z" fill="${far?'#5a3422':'#fff'}"/></g>
+${lab?`<text x="${a}" y="${b+22}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${lab}</text>`:''}`};
+const ball=(x,y,z)=>{const g=P(x,y),b=P(x,y,z);return`<ellipse cx="${g[0]}" cy="${g[1]}" rx="6" ry="3.5" fill="#0a2560" opacity=".6"/><line x1="${g[0]}" y1="${g[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#f4ec3c" stroke-dasharray="2 3"/><circle cx="${b[0]}" cy="${b[1]}" r="7" fill="#f4ec3c" stroke="#101c38" stroke-width="1.5"/>`};
+let sv={best:{},n:0,chrono:false};try{sv={...sv,...JSON.parse(localStorage.getItem('contrepied')||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem('contrepied',JSON.stringify(sv))}catch{}};
+let st={th:'Tout',ids:D.map(d=>d.id),i:0,shot:null,ans:null,tot:0,done:0},raf=0,tick=0,left=15;
+const cur=()=>D.find(d=>d.id===st.ids[st.i]);
+const mid=z=>{const y=YS[z/3|0];return[(XS[z%3]+XS[z%3+1])/2,(y[0]+y[1])/2]};
+const rating=(s,z)=>s[1]*20+Math.round(s[2][z]*40/3);
+const verdict=p=>p>=95?'Coup parfait':p>=60?'Bien joué':p>=35?'Trop risqué':'Avantage perdu';
+const shots=d=>[...d.s].sort((a,b)=>S[a[0]][0].localeCompare(S[b[0]][0],'fr'));
+function court(){const d=cur(),s=d.s.find(s=>s[0]===st.shot),aim=s&&!st.ans,W='stroke="#fff" stroke-width="2.5"';
+let h=poly([[-1.2,-.7],[11.2,-.7],[11.2,20.6],[-1.2,20.6]],'fill="#123c94"')+poly([[0,0],[10,0],[10,20],[0,20]],'fill="#2f78ee"')+poly([[0,0],[10,0],[10,10],[0,10]],'fill="#2a6de0"');
+h+=line([[0,3.05],[10,3.05]],W)+line([[0,16.95],[10,16.95]],W)+line([[5,3.05],[5,16.95]],W);
+h+=poly([[0,20],[10,20],[10,20,3],[0,20,3]],'fill="#cfe5ff" fill-opacity=".3" stroke="#eaf4ff" stroke-width="2"');
+for(const x of[2,4,6,8])h+=line([[x,20],[x,20,3]],'stroke="#eaf4ff" stroke-opacity=".7"');
+h+=poly([[1,20,3],[2,20,3],[4,20,0],[2.6,20,0]],'fill="#fff" opacity=".13"');
+for(const x of[0,10]){h+=poly([[x,16],[x,20],[x,20,3],[x,16,3]],'fill="#cfe5ff" fill-opacity=".28" stroke="#eaf4ff" stroke-width="1.5"')+poly([[x,0],[x,4],[x,4,3],[x,0,3]],'fill="#cfe5ff" fill-opacity=".2" stroke="#eaf4ff" stroke-width="1.5"');
+for(let y=4;y<16;y+=1)h+=line([[x,y],[x,y,2]],'stroke="#a9c4f5" stroke-width="1"');for(const z of[1,2])h+=line([[x,4,z],[x,16,z]],'stroke="#a9c4f5" stroke-width="1"')}
+ZN.forEach((n,z)=>{const y=YS[z/3|0],v=st.ans&&s?+s[2][z]:0,a=XS[z%3],b=XS[z%3+1];
+const f=st.ans?`style="fill:${['transparent','#ff684666','#ffffff66','#f4ec3cdd'][v]}"`:'';
+h+=poly([[a,y[0]],[b,y[0]],[b,y[1]],[a,y[1]]],`class="z" data-z="${z}" ${f} ${aim?`tabindex="0" role="button" aria-label="Viser ${n}"`:''}`)});
+h+=d.o.map(o=>man(o,'#ff6846','',1)).join('');
+if(st.ans&&s)ZN.forEach((n,z)=>{const v=+s[2][z];if(v>1){const q=P(...mid(z));h+=`<text x="${q[0]}" y="${q[1]+14}" text-anchor="middle" font-size="19" font-weight="600" fill="#101c38" stroke="#fff" stroke-width="3" paint-order="stroke">${v>2?'Idéal':'Jouable'}</text>`}});
+h+=poly([[0,10],[10,10],[10,10,.92],[5,10,.88],[0,10,.92]],'fill="#0d2459" fill-opacity=".45"');
+for(let x=.5;x<10;x+=.5)h+=line([[x,10],[x,10,.9]],'stroke="#fff" stroke-opacity=".3" stroke-width="1"');
+h+=line([[0,10,.92],[5,10,.88],[10,10,.92]],'stroke="#fff" stroke-width="4"');
+h+=[[d.p,'#fff','Partenaire'],[d.m,'#f4ec3c','Toi']].sort((a,b)=>b[0][1]-a[0][1]).map(a=>man(...a)).join('');
+h+=`<g id="fly">${ball(...d.b)}</g>`;const sv=$('court');sv.innerHTML=h;sv.classList.toggle('aim',!!aim)}
+{const q=[[-1.2,-.7],[11.2,-.7],[-1.2,20.6],[0,20,3],[10,0,3],[0,0,3]].map(a=>P(...a)),x=q.map(a=>a[0]),y=q.map(a=>a[1]),X=Math.min(...x),Y=Math.min(...y)-8;$('court').setAttribute('viewBox',[X,Y,Math.max(...x)-X,Math.max(...y)-Y+6].map(v=>v.toFixed(0)).join(' '))}
+function fly(z){cancelAnimationFrame(raf);const d=cur(),k=st.shot,[tx,ty]=mid(z),[x,y,h]=d.b,ap=Math.max(S[k][1],h+.15),down=['smash','bajada'].includes(k);
+const at=t=>{if(down){const v=h*(1-t)+.35*Math.sin(Math.PI*t);return[x+(tx-x)*t,y+(ty-y)*t,v]}const c=2*ap-h/2;return[x+(tx-x)*t,y+(ty-y)*t,Math.max(0,h*(1-t)**2+2*c*t*(1-t))]};
+const draw=t=>{const n=Math.max(1,Math.ceil(t*40)),a=[];for(let i=0;i<=n;i++)a.push(at(t*i/n));$('fly').innerHTML=line(a,'stroke="#f4ec3c" stroke-width="3" stroke-dasharray="7 5"')+ball(...at(t))};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return draw(1);
+const t0=performance.now(),du=k==='lob'?1500:900,f=n=>{const t=Math.min(1,Math.max(0,(n-t0)/du));draw(t);if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function panel(){const d=cur(),a=st.ans,s=d.s.find(s=>s[0]===st.shot);
+let h=`<div class="meta"><span>${d.t}</span><span>Situation ${st.i+1} sur ${st.ids.length}</span></div>`;
+if(!a&&sv.chrono)h+=`<div class="time"><i id="tm" style="width:${left/15*100}%"></i></div>`;
+h+=`<h2>${d.n}</h2><p>${d.q}</p>`;
+if(a)h+=`<div class="verdict"><span class="pts">${a.p}</span><b>${a.late?'Temps écoulé':verdict(a.p)}</b></div><p>${a.late?'La balle est passée. Compare les coups possibles :':`${S[a.k][0]}, ${ZN[a.z]}. ${a.k===d.s[0][0]?(+s?.[2][a.z]===3||a.p===100?'':'Bon coup, la zone pouvait être meilleure.'):`Le meilleur choix était : ${S[d.s[0][0]][0].toLowerCase()}.`}`}</p>`;
+h+=`<h3>${a?'Comparer les coups':s?'Vise une zone sur le terrain':'Quel coup joues-tu ?'}</h3><div class="shots">${shots(d).map(x=>`<button data-s="${x[0]}" aria-pressed="${x[0]===st.shot}"><span>${S[x[0]][0]}</span>${a?`<small>${['À éviter','Risqué','Bon','Meilleur choix'][x[1]]}</small>`:''}</button>`).join('')}</div>`;
+if(a){h+=s?`<p>${s[3]}</p>`:'';h+=`<div class="row"><button class="go" id="next">${st.i+1<st.ids.length?'Situation suivante':'Voir mon bilan'}</button><button class="alt" id="again">Rejouer</button></div>`}
+$('panel').innerHTML=h}
+function end(){clearInterval(tick);const m=Math.round(st.tot/st.done)||0;$('panel').innerHTML=`<h2>Série terminée</h2><div class="verdict"><span class="pts">${m}</span><b>points de moyenne sur ${st.done} situation${st.done>1?'s':''}</b></div><p>${m>=80?'Très bonne lecture du jeu. Essaie la même série avec le chrono.':'Reprends les situations à revoir : l’explication compte plus que le score.'}</p><div class="row"><button class="go" id="restart">Recommencer</button><a class="alt" style="line-height:44px;color:inherit;text-decoration:none" href="#progres">Voir mes progrès</a></div>`}
+function clock(){clearInterval(tick);if(!sv.chrono||st.ans)return;tick=setInterval(()=>{if($('v-jouer').hidden||document.hidden)return;left-=.1;const t=$('tm');if(t)t.style.width=Math.max(0,left/15*100)+'%';if(left<=0)answer(null)},100)}
+function show(){cancelAnimationFrame(raf);left=15;st.shot=null;st.ans=null;court();panel();clock()}
+function answer(z){clearInterval(tick);const d=cur(),s=d.s.find(s=>s[0]===st.shot),late=z===null,p=late?0:rating(s,z);
+st.ans={p,z,k:st.shot,late};st.tot+=p;st.done++;sv.n++;sv.best[d.id]=Math.max(sv.best[d.id]||0,p);save();if(late)st.shot=d.s[0][0];court();panel();if(!late)fly(z)}
+function themes(){$('themes').innerHTML=['Tout','Défense','Transition','Attaque','Filet','À revoir'].map(t=>`<button data-t="${t}" aria-pressed="${t===st.th}">${t}</button>`).join('')}
+function start(t,ids){st={th:t,ids:ids||D.filter(d=>t==='Tout'||(t==='À revoir'?(sv.best[d.id]||0)<60:d.t===t)).map(d=>d.id),i:0,shot:null,ans:null,tot:0,done:0};
+themes();if(!st.ids.length){st.ids=[D[0].id];show();clearInterval(tick);$('panel').innerHTML='<h2>Rien à revoir</h2><p>Tu as au moins 60 points partout. Vise maintenant les 100.</p><div class="row"><button class="go" id="all">Jouer toute la série</button></div>';return}show()}
+function progress(){const v=D.filter(d=>d.id in sv.best);
+$('big').innerHTML=[[v.length+'/'+D.length,'situations jouées'],[v.length?Math.round(v.reduce((a,d)=>a+sv.best[d.id],0)/v.length):0,'moyenne des meilleurs scores'],[v.filter(d=>sv.best[d.id]>=95).length,'coups parfaits']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+$('list').innerHTML=D.map(d=>`<button data-go="${d.id}"><strong>${d.n}</strong><small>${d.t}</small><em>${d.id in sv.best?+sv.best[d.id]:'À jouer'}</em></button>`).join('')}
+function route(){const v=['progres','coups'].includes(location.hash.slice(1))?location.hash.slice(1):'jouer';for(const n of['jouer','progres','coups']){$('v-'+n).hidden=n!==v;const a=document.querySelector(`nav a[href="#${n}"]`);n===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}if(v==='progres')progress()}
+$('lex').innerHTML=Object.entries(S).map(([k,s])=>{const h=['smash','bajada','bandeja','vibora'].includes(k)?2.6:1,x=k==='amorti'?126:k==='chiquita'?135:185,y=68-h*9,c=68-(2*s[1]-h/2)*9,near=k==='amorti'||k==='volee'||k==='smash'?75:25;
+return`<div><svg viewBox="0 0 210 80" aria-hidden="true"><path d="M5 68H205" stroke="#fff" stroke-width="2"/><path d="M105 68V59M5 68V41M205 68V41" stroke="#fff" stroke-width="3"/><path d="M${near} ${y}Q${(near+x)/2} ${['smash','bajada','bandeja','vibora'].includes(k)?y-8:Math.max(-40,c)} ${x} 66" fill="none" stroke="#f4ec3c" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${near}" cy="${y}" r="5" fill="#f4ec3c"/></svg><h3>${s[0]}</h3><p>${s[2]}</p><p><b>Quand :</b> ${s[3]}</p></div>`}).join('');
+$('themes').onclick=e=>{const b=e.target.closest('[data-t]');if(b)start(b.dataset.t)};
+$('chrono').checked=sv.chrono;$('chrono').onchange=e=>{sv.chrono=e.target.checked;save();if(!st.ans&&st.i<st.ids.length&&document.querySelector('[data-s]')){left=15;panel();clock()}};
+$('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.s){st.shot=b.dataset.s;cancelAnimationFrame(raf);court();panel();document.querySelector(`[data-s="${st.shot}"]`).focus({preventScroll:true});if(st.ans){const s=cur().s.find(s=>s[0]===st.shot),z=[...s[2]].indexOf(String(Math.max(...s[2])));if(s[1])fly(z)}else if($('court').getBoundingClientRect().top<0)$('court').scrollIntoView({block:'start'})}
+else if(b.id==='next'){if(++st.i<st.ids.length){show();$('court').scrollIntoView({block:'nearest'})}else{st.i--;end()}}
+else if(b.id==='again')show();else if(b.id==='restart')start(st.th);else if(b.id==='all')start('Tout')};
+const pick=e=>{const z=e.target.closest('[data-z]');if(z&&st.shot&&!st.ans)answer(+z.dataset.z)};
+$('court').onclick=pick;$('court').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+$('list').onclick=e=>{const b=e.target.closest('[data-go]');if(b){start('Tout');st.i=D.findIndex(d=>d.id===b.dataset.go);show();location.hash='jouer'}};
+let sure=0;$('reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Confirmer l’effacement';return}sure=0;e.target.textContent='Effacer mes scores';sv.best={};sv.n=0;save();progress()};
+addEventListener('hashchange',route);
+const boot=d=>{if(d?.st?.ids?.every(i=>D.some(x=>x.id===i))&&d.st.ids.length){st=d.st;themes();court();panel();clock()}else start('Tout');route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
